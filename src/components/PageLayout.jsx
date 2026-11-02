@@ -3,8 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 
-function useScrollOnNavigate() {
-  const { pathname, hash } = useLocation()
+function useScrollOnNavigate(pathname, hash) {
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
@@ -15,14 +14,17 @@ function useScrollOnNavigate() {
 }
 
 export default function PageLayout() {
-  useScrollOnNavigate()
+  const { pathname, hash } = useLocation()
+  useScrollOnNavigate(pathname, hash)
 
   return (
     <div className="app">
       <a href="#contenido" className="skip-link">Saltar al contenido</a>
       <Header />
       <main id="contenido" tabIndex={-1}>
-        <Outlet />
+        <div key={pathname} className="page-transition">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

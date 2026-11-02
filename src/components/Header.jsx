@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Logo />
+        <Logo onClick={() => setOpen(false)} />
         <Navbar />
         <div className="site-header__actions">
           <LanguageSelector className="lang--header" />
