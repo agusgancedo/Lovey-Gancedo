@@ -1,3 +1,5 @@
+import DraftNote from './DraftNote.jsx'
+
 // Estructura común de las páginas internas: encabezado de sección + contenedor de contenido.
 export default function InnerPage({ title, eyebrow, children }) {
   return (
@@ -11,11 +13,8 @@ export default function InnerPage({ title, eyebrow, children }) {
       </section>
       <section className="page-body">
         <div className="container">
-          {children ?? (
-            <div className="placeholder" role="note">
-              <p>Rellenar.</p>
-            </div>
-          )}
+          <DraftNote />
+          {children}
         </div>
       </section>
     </>

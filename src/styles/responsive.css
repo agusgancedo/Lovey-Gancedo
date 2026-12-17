@@ -12,8 +12,8 @@
   }
 }
 
-/* Tablets verticales y móviles: menú hamburguesa */
-@media (max-width: 1000px) {
+/* Menú hamburguesa (el header completo no entra por debajo de este ancho) */
+@media (max-width: 1200px) {
   :root {
     --header-h: 72px;
   }
@@ -69,20 +69,23 @@
   .mobile-menu__footer .lang {
     justify-self: start;
   }
+}
 
+/* Tablets verticales y móviles: una sola columna */
+@media (max-width: 1000px) {
   .hero__image {
     object-position: 72% center;
+  }
+  .intro__body {
+    padding-left: 0;
+    padding-top: 1.75rem;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
   }
 
   .intro,
   .contact {
     grid-template-columns: 1fr;
-  }
-  .info-grid {
-    grid-template-columns: 1fr;
-  }
-  .info-grid .placeholder--tall {
-    min-height: 140px;
   }
 }
 
@@ -104,7 +107,12 @@
     align-items: flex-end;
   }
   .hero__overlay {
-    background: linear-gradient(180deg, rgba(22, 22, 22, 0.1) 0%, rgba(22, 22, 22, 0.55) 40%, rgba(22, 22, 22, 0.92) 75%);
+    background: linear-gradient(
+      180deg,
+      rgba(22, 22, 22, 0.1) 0%,
+      rgba(22, 22, 22, 0.55) 40%,
+      rgba(22, 22, 22, 0.92) 75%
+    );
   }
   .hero__content {
     padding-block: 3rem 3.5rem;
@@ -146,5 +154,14 @@
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-block: 3rem 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .info-card {
+    padding: 1.5rem;
   }
 }
