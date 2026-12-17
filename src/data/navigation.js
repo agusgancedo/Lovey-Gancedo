@@ -1,9 +1,10 @@
+// Las etiquetas de cada sección están en src/i18n (clave t.nav[to]).
 export const navItems = [
-  { to: '/empresa', label: 'La empresa' },
-  { to: '/servicios', label: 'Servicios' },
-  { to: '/informacion-util', label: 'Información útil' },
-  { to: '/requisitos', label: 'Requisitos' },
-  { to: '/links', label: 'Links' },
+  { to: '/empresa' },
+  { to: '/servicios' },
+  { to: '/informacion-util' },
+  { to: '/requisitos' },
+  { to: '/links' },
 ]
 
 export const contactPath = '/#contacto'
@@ -11,9 +12,7 @@ export const contactPath = '/#contacto'
 export const languages = [
   { code: 'es', label: 'Español', short: 'ES' },
   { code: 'en', label: 'English', short: 'EN' },
-  { code: 'pt', label: 'Português', short: 'PT' },
 ]
-
 
 export const contactInfo = {
   address: 'Pte. Luis Sáenz Peña 259',

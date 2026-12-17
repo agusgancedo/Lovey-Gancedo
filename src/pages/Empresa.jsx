@@ -1,35 +1,25 @@
 import InnerPage from '../components/InnerPage.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { useLanguage } from '../i18n/context.js'
 
 export default function Empresa() {
+  const { t } = useLanguage()
+  const page = t.empresa
+
   return (
-    <InnerPage title="La empresa" eyebrow="Lovey & Gancedo">
+    <InnerPage title={page.title} eyebrow={page.eyebrow}>
       <Reveal className="prose prose--lead">
-        <p>
-          Lovey &amp; Gancedo es un estudio dedicado a la propiedad intelectual. Acompañamos a empresas y a
-          inventores en la protección de sus marcas, patentes de invención, modelos y diseños industriales.
-        </p>
-        <p>
-          Entendemos que lanzar un producto o un servicio al mercado supone una inversión importante. Por eso la
-          custodia y la defensa del patrimonio industrial e intelectual de cada cliente es el centro de nuestro
-          trabajo, desde el primer análisis hasta el seguimiento de cada trámite.
-        </p>
-        <p>
-          Trabajamos con atención personalizada y con información clara en cada etapa, para que las decisiones sobre
-          la propiedad intelectual se tomen con respaldo y sin demoras innecesarias.
-        </p>
-        <p>
-          Cuando un proyecto trasciende las fronteras, coordinamos la gestión de los derechos en otros países junto
-          con profesionales especializados.
-        </p>
+        {page.paragraphs.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
       </Reveal>
 
       <Reveal className="members" delay={100}>
-        <h2 className="members__title">Membresías nacionales e internacionales</h2>
+        <h2 className="members__title">{page.membersTitle}</h2>
         <ul className="members__list">
-          <li>Asociación nacional de la especialidad — a completar</li>
-          <li>Asociación interamericana de la especialidad — a completar</li>
-          <li>Asociación internacional de la especialidad — a completar</li>
+          {page.members.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </Reveal>
     </InnerPage>

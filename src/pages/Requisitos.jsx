@@ -1,30 +1,16 @@
 import InnerPage from '../components/InnerPage.jsx'
 import InfoCard from '../components/InfoCard.jsx'
-
-const registros = [
-  'Registro de marcas',
-  'Registro de patentes y modelos de utilidad; modelos y diseños industriales',
-  'Registro de nombres de dominio',
-  'Depósito en derecho de autor',
-]
-
-const poderes = ['Poder en español', 'Poder en portugués', 'Poder en inglés', 'Poder en francés']
+import { useLanguage } from '../i18n/context.js'
 
 export default function Requisitos() {
+  const { t } = useLanguage()
+  const page = t.requisitos
+
   return (
-    <InnerPage title="Requisitos" eyebrow="Documentación necesaria">
+    <InnerPage title={page.title} eyebrow={page.eyebrow}>
       <div className="card-grid">
-        <InfoCard
-          title="Requisitos por tipo de trámite"
-          text="Detalle de la documentación y los datos necesarios para cada registro, a completar."
-          items={registros}
-        />
-        <InfoCard
-          title="Poderes"
-          text="Modelos de poder disponibles según el idioma, a incorporar."
-          items={poderes}
-          delay={90}
-        />
+        <InfoCard title={page.registrosTitle} text={page.registrosText} items={page.registros} />
+        <InfoCard title={page.poderesTitle} text={page.poderesText} items={page.poderes} delay={90} />
       </div>
     </InnerPage>
   )

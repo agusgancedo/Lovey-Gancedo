@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom'
 import InnerPage from '../components/InnerPage.jsx'
+import { useLanguage } from '../i18n/context.js'
 
 export default function NotFound() {
+  const { t } = useLanguage()
+  const page = t.notFound
+
   return (
-    <InnerPage title="Página no encontrada" eyebrow="Error 404">
-      <p><Link to="/" className="btn btn--primary">Volver al inicio</Link></p>
+    <InnerPage title={page.title} eyebrow={page.eyebrow}>
+      <p><Link to="/" className="btn btn--primary">{page.back}</Link></p>
     </InnerPage>
   )
 }
