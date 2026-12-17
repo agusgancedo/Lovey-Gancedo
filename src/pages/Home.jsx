@@ -4,7 +4,16 @@ import heroImage from '../assets/images/hero-estudio.jpg'
 import Reveal from '../components/Reveal.jsx'
 import { navItems, contactInfo } from '../data/navigation.js'
 
-const serviceCards = navItems.filter((i) => i.to !== '/empresa')
+const cardHints = {
+  '/servicios': 'Marcas, patentes, modelos, diseños y derechos de autor.',
+  '/informacion-util': 'Legislación, clasificaciones y boletines.',
+  '/requisitos': 'Documentación necesaria para cada trámite.',
+  '/links': 'Organismos nacionales e internacionales.',
+}
+
+const serviceCards = navItems
+  .filter((i) => i.to !== '/empresa')
+  .map((item) => ({ ...item, hint: cardHints[item.to] }))
 
 export default function Home() {
   return (
@@ -37,17 +46,16 @@ export default function Home() {
             <h2 className="section__title">Introducción</h2>
             <span className="rule" aria-hidden="true" />
           </Reveal>
-          {/* TEMPORAL: lorem ipsum para previsualizar el texto */}
           <Reveal className="prose prose--lead intro__body" delay={120}>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua.
+              Somos un estudio dedicado a la propiedad intelectual. Asesoramos a empresas e inventores en la
+              protección de sus marcas, patentes, modelos y diseños industriales.
             </p>
             <p>
-              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-              consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-              pariatur.
+              Cuidar el patrimonio industrial e intelectual de nuestros clientes es el centro de nuestro trabajo, con
+              atención personalizada y seguimiento de cada trámite.
             </p>
+            <p className="draft-inline">Borrador: texto de ejemplo, pendiente del contenido oficial.</p>
           </Reveal>
         </div>
       </section>
@@ -60,12 +68,12 @@ export default function Home() {
             <span className="rule" aria-hidden="true" />
           </Reveal>
           <ul className="cards">
-            {serviceCards.map(({ to, label }, i) => (
+            {serviceCards.map(({ to, label, hint }, i) => (
               <Reveal as="li" key={to} delay={i * 90}>
                 <Link to={to} className="card">
                   <span className="card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="card__label">{label}</span>
-                  <span className="card__hint">Lorem ipsum dolor sit amet, consectetur elit.</span>
+                  <span className="card__hint">{hint}</span>
                   <ArrowRight className="card__arrow" size={22} aria-hidden="true" />
                 </Link>
               </Reveal>

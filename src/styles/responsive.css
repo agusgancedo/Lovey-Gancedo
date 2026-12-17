@@ -156,3 +156,12 @@
     padding-block: 3rem 2rem;
   }
 }
+
+@media (max-width: 760px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .info-card {
+    padding: 1.5rem;
+  }
+}
