@@ -22,8 +22,6 @@ const es = {
     mainNav: 'Principal',
     language: 'Idioma',
     logoLabel: 'Lovey & Gancedo — ir al inicio',
-    draftNote:
-      'Borrador: texto de ejemplo para visualizar la página. Pendiente de reemplazo por el contenido oficial del estudio.',
   },
 
   footer: {
@@ -45,7 +43,6 @@ const es = {
       'Somos un estudio dedicado a la propiedad intelectual. Asesoramos a empresas e inventores en la protección de sus marcas, patentes, modelos y diseños industriales.',
       'Cuidar el patrimonio industrial e intelectual de nuestros clientes es el centro de nuestro trabajo, con atención personalizada y seguimiento de cada trámite.',
     ],
-    introDraft: 'Borrador: texto de ejemplo, pendiente del contenido oficial.',
     exploreEyebrow: 'Explorar',
     exploreTitle: 'Nuestras secciones',
     cardHints: {
@@ -66,12 +63,6 @@ const es = {
       'Entendemos que lanzar un producto o un servicio al mercado supone una inversión importante. Por eso la custodia y la defensa del patrimonio industrial e intelectual de cada cliente es el centro de nuestro trabajo, desde el primer análisis hasta el seguimiento de cada trámite.',
       'Trabajamos con atención personalizada y con información clara en cada etapa, para que las decisiones sobre la propiedad intelectual se tomen con respaldo y sin demoras innecesarias.',
       'Cuando un proyecto trasciende las fronteras, coordinamos la gestión de los derechos en otros países junto con profesionales especializados.',
-    ],
-    membersTitle: 'Membresías nacionales e internacionales',
-    members: [
-      'Asociación nacional de la especialidad — a completar',
-      'Asociación interamericana de la especialidad — a completar',
-      'Asociación internacional de la especialidad — a completar',
     ],
   },
 
@@ -148,18 +139,37 @@ const es = {
       {
         title: 'Legislación',
         items: [
-          'Ley de Marcas',
-          'Ley de Patentes de Invención y Modelos de Utilidad',
-          'Ley de Transferencia de Tecnología',
-          'Régimen de Modelos y Diseños Industriales',
-          'Ley de Propiedad Intelectual',
+          'Ley 22.362 de Marcas y Designaciones.',
+          'Ley 24.481 de Patentes de Invención y Modelos de Utilidad.',
+          'Ley 22.426 de Transferencia de Tecnología.',
+          'Decreto-Ley 6673/63 de Modelos y Diseños Industriales.',
+          'Ley 11.723 de Propiedad Intelectual (derecho de autor).',
         ],
       },
-      { title: 'Clasificaciones', items: ['Clasificación de productos', 'Clasificación de servicios'] },
-      { title: 'Boletines', items: ['Boletín de marcas', 'Boletín de patentes'] },
+      {
+        title: 'Clasificaciones',
+        items: [
+          'Clasificación de Niza: productos (clases 1 a 34) y servicios (clases 35 a 45), utilizada para el registro de marcas.',
+          'Clasificación de Locarno, para modelos y diseños industriales.',
+          'Clasificación Internacional de Patentes (CIP), para patentes y modelos de utilidad.',
+        ],
+      },
+      {
+        title: 'Boletines',
+        items: [
+          'Boletín de Marcas del INPI: publica las solicitudes para que terceros puedan oponerse.',
+          'Boletín de Patentes del INPI: publica las solicitudes de patentes y modelos de utilidad.',
+        ],
+      },
       {
         title: 'Introducción al derecho de la propiedad intelectual',
-        items: ['Material introductorio a incorporar'],
+        items: [
+          'Marca: signo que distingue productos o servicios. El registro dura 10 años y puede renovarse indefinidamente.',
+          'Patente de invención: protege una solución técnica nueva, con actividad inventiva y aplicación industrial. Dura 20 años desde la solicitud.',
+          'Modelo de utilidad: protege mejoras de forma o configuración que aportan una ventaja práctica. Dura 10 años desde la solicitud.',
+          'Modelo o diseño industrial: protege la apariencia de un producto. Dura 5 años, renovables por dos períodos iguales.',
+          'Derecho de autor: protege obras literarias, artísticas, musicales y programas de computación, durante la vida del autor y 70 años después.',
+        ],
       },
     ],
   },
@@ -167,16 +177,55 @@ const es = {
   requisitos: {
     title: 'Requisitos',
     eyebrow: 'Documentación necesaria',
-    registrosTitle: 'Requisitos por tipo de trámite',
-    registrosText: 'Detalle de la documentación y los datos necesarios para cada registro, a completar.',
-    registros: [
-      'Registro de marcas',
-      'Registro de patentes y modelos de utilidad; modelos y diseños industriales',
-      'Registro de nombres de dominio',
-      'Depósito en derecho de autor',
+    tramites: [
+      {
+        title: 'Registro de marcas',
+        items: [
+          'Nombre o razón social, domicilio y CUIT (o número de identificación fiscal en el exterior) del solicitante.',
+          'Denominación de la marca y, si tiene logotipo, la imagen en formato digital.',
+          'Productos o servicios que se quieren proteger, para determinar las clases.',
+          'Poder a favor del estudio.',
+          'Si se reclama prioridad extranjera: copia certificada de la solicitud de origen.',
+        ],
+      },
+      {
+        title: 'Patentes y modelos de utilidad',
+        items: [
+          'Memoria descriptiva, reivindicaciones, resumen y dibujos del invento.',
+          'Nombre y domicilio de los inventores y del solicitante.',
+          'Cesión de derechos, si el solicitante no es el inventor.',
+          'Poder a favor del estudio.',
+          'Si se reclama prioridad: documento de prioridad y, en su caso, su traducción.',
+        ],
+      },
+      {
+        title: 'Modelos y diseños industriales',
+        items: [
+          'Fotografías o dibujos del diseño desde distintas vistas.',
+          'Breve descripción del producto.',
+          'Nombre y domicilio del autor y del titular.',
+          'Poder a favor del estudio.',
+        ],
+      },
+      {
+        title: 'Nombres de dominio',
+        items: [
+          'Nombre de dominio que se quiere registrar.',
+          'Datos del titular: nombre o razón social, domicilio y CUIT.',
+          'Clave fiscal del titular, para operar ante NIC Argentina.',
+        ],
+      },
+      {
+        title: 'Depósito en derecho de autor',
+        items: [
+          'Un ejemplar de la obra (impreso o en soporte digital, según el tipo de obra).',
+          'Datos del autor y, si es distinto, del titular de los derechos.',
+          'Formulario de la Dirección Nacional del Derecho de Autor.',
+        ],
+      },
     ],
     poderesTitle: 'Poderes',
-    poderesText: 'Modelos de poder disponibles según el idioma, a incorporar.',
+    poderesText: 'Contamos con modelos de poder en distintos idiomas. Consúltenos y le enviaremos el que corresponda.',
     poderes: ['Poder en español', 'Poder en portugués', 'Poder en inglés', 'Poder en francés'],
   },
 

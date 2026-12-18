@@ -22,8 +22,6 @@ const en = {
     mainNav: 'Main',
     language: 'Language',
     logoLabel: 'Lovey & Gancedo — go to home page',
-    draftNote:
-      "Draft: sample text to preview the page. To be replaced with the firm's official content.",
   },
 
   footer: {
@@ -45,7 +43,6 @@ const en = {
       'We are a law firm devoted to intellectual property. We advise companies and inventors on the protection of their trademarks, patents, utility models and industrial designs.',
       'Safeguarding our clients’ industrial and intellectual assets is at the heart of our work, with personalized attention and close follow-up of every filing.',
     ],
-    introDraft: 'Draft: sample text, pending the official content.',
     exploreEyebrow: 'Explore',
     exploreTitle: 'Our sections',
     cardHints: {
@@ -66,12 +63,6 @@ const en = {
       'We understand that bringing a product or service to market is a significant investment. That is why safeguarding and defending each client’s industrial and intellectual assets is at the heart of our work, from the first assessment to the follow-up of every filing.',
       'We provide personalized attention and clear information at every stage, so that intellectual property decisions are made with solid support and without unnecessary delays.',
       'When a project crosses borders, we coordinate the management of rights in other countries together with specialized professionals.',
-    ],
-    membersTitle: 'National and international memberships',
-    members: [
-      'National professional association — to be completed',
-      'Inter-American professional association — to be completed',
-      'International professional association — to be completed',
     ],
   },
 
@@ -148,18 +139,37 @@ const en = {
       {
         title: 'Legislation',
         items: [
-          'Trademark Law',
-          'Law on Patents and Utility Models',
-          'Technology Transfer Law',
-          'Industrial Models and Designs Regime',
-          'Intellectual Property (Copyright) Law',
+          'Law 22,362 on Trademarks and Designations.',
+          'Law 24,481 on Patents and Utility Models.',
+          'Law 22,426 on Technology Transfer.',
+          'Decree-Law 6673/63 on Industrial Models and Designs.',
+          'Law 11,723 on Intellectual Property (copyright).',
         ],
       },
-      { title: 'Classifications', items: ['Classification of goods', 'Classification of services'] },
-      { title: 'Gazettes', items: ['Trademark gazette', 'Patent gazette'] },
+      {
+        title: 'Classifications',
+        items: [
+          'Nice Classification: goods (classes 1 to 34) and services (classes 35 to 45), used for trademark registration.',
+          'Locarno Classification, for industrial models and designs.',
+          'International Patent Classification (IPC), for patents and utility models.',
+        ],
+      },
+      {
+        title: 'Gazettes',
+        items: [
+          'INPI Trademark Gazette: publishes applications so that third parties may file oppositions.',
+          'INPI Patent Gazette: publishes patent and utility model applications.',
+        ],
+      },
       {
         title: 'Introduction to intellectual property law',
-        items: ['Introductory material to be added'],
+        items: [
+          'Trademark: a sign that distinguishes goods or services. Registration lasts 10 years and can be renewed indefinitely.',
+          'Invention patent: protects a new technical solution that involves an inventive step and is industrially applicable. It lasts 20 years from filing.',
+          'Utility model: protects improvements in shape or configuration that provide a practical advantage. It lasts 10 years from filing.',
+          'Industrial model or design: protects the appearance of a product. It lasts 5 years, renewable for two further equal periods.',
+          'Copyright: protects literary, artistic and musical works and computer software, for the life of the author plus 70 years.',
+        ],
       },
     ],
   },
@@ -167,16 +177,55 @@ const en = {
   requisitos: {
     title: 'Requirements',
     eyebrow: 'Required documents',
-    registrosTitle: 'Requirements by type of filing',
-    registrosText: 'Details of the documents and information required for each registration, to be completed.',
-    registros: [
-      'Trademark registration',
-      'Registration of patents and utility models; industrial models and designs',
-      'Domain name registration',
-      'Copyright deposit',
+    tramites: [
+      {
+        title: 'Trademark registration',
+        items: [
+          "Applicant's full name or company name, address and tax ID (CUIT, or foreign tax identification number).",
+          'Trademark name and, if it has a logo, the image in digital format.',
+          'Goods or services to be protected, to determine the classes.',
+          'Power of attorney in favor of the firm.',
+          'If foreign priority is claimed: certified copy of the original application.',
+        ],
+      },
+      {
+        title: 'Patents and utility models',
+        items: [
+          'Description, claims, abstract and drawings of the invention.',
+          'Name and address of the inventors and the applicant.',
+          'Assignment of rights, if the applicant is not the inventor.',
+          'Power of attorney in favor of the firm.',
+          'If priority is claimed: priority document and, where applicable, its translation.',
+        ],
+      },
+      {
+        title: 'Industrial models and designs',
+        items: [
+          'Photographs or drawings of the design from different views.',
+          'Brief description of the product.',
+          'Name and address of the designer and the owner.',
+          'Power of attorney in favor of the firm.',
+        ],
+      },
+      {
+        title: 'Domain names',
+        items: [
+          'Domain name to be registered.',
+          "Owner's details: full name or company name, address and tax ID (CUIT).",
+          "Owner's tax credentials (clave fiscal), required to operate before NIC Argentina.",
+        ],
+      },
+      {
+        title: 'Copyright deposit',
+        items: [
+          'A copy of the work (printed or digital, depending on the type of work).',
+          'Details of the author and, if different, of the rights holder.',
+          'National Copyright Office (DNDA) application form.',
+        ],
+      },
     ],
     poderesTitle: 'Powers of attorney',
-    poderesText: 'Power of attorney templates available by language, to be added.',
+    poderesText: 'We have power of attorney templates in several languages. Contact us and we will send you the one you need.',
     poderes: [
       'Power of attorney in Spanish',
       'Power of attorney in Portuguese',
