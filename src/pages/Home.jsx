@@ -45,7 +45,6 @@ export default function Home() {
             {page.intro.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            <p className="draft-inline">{page.introDraft}</p>
           </Reveal>
         </div>
       </section>

@@ -13,15 +13,6 @@ export default function Empresa() {
           <p key={text}>{text}</p>
         ))}
       </Reveal>
-
-      <Reveal className="members" delay={100}>
-        <h2 className="members__title">{page.membersTitle}</h2>
-        <ul className="members__list">
-          {page.members.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Reveal>
     </InnerPage>
   )
 }

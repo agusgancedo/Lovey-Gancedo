@@ -9,8 +9,15 @@ export default function Requisitos() {
   return (
     <InnerPage title={page.title} eyebrow={page.eyebrow}>
       <div className="card-grid">
-        <InfoCard title={page.registrosTitle} text={page.registrosText} items={page.registros} />
-        <InfoCard title={page.poderesTitle} text={page.poderesText} items={page.poderes} delay={90} />
+        {page.tramites.map((tramite, i) => (
+          <InfoCard key={tramite.title} title={tramite.title} items={tramite.items} delay={(i % 2) * 90} />
+        ))}
+        <InfoCard
+          title={page.poderesTitle}
+          text={page.poderesText}
+          items={page.poderes}
+          delay={(page.tramites.length % 2) * 90}
+        />
       </div>
     </InnerPage>
   )
