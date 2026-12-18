@@ -1,18 +1,20 @@
 import { NavLink } from 'react-router-dom'
 import { navItems } from '../data/navigation.js'
+import { useLanguage } from '../i18n/context.js'
 
 export default function Navbar({ className = 'navbar', onNavigate }) {
+  const { t } = useLanguage()
   return (
-    <nav className={className} aria-label="Principal">
+    <nav className={className} aria-label={t.common.mainNav}>
       <ul className="navbar__list">
-        {navItems.map(({ to, label }) => (
+        {navItems.map(({ to }) => (
           <li key={to}>
             <NavLink
               to={to}
               className={({ isActive }) => `navbar__link${isActive ? ' is-active' : ''}`}
               onClick={onNavigate}
             >
-              {label}
+              {t.nav[to]}
             </NavLink>
           </li>
         ))}
