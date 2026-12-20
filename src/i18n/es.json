@@ -4,10 +4,10 @@
     "description": "Lovey & Gancedo — Estudio de propiedad intelectual desde 1936. Marcas y patentes."
   },
   "nav": {
-    "empresa": "La empresa",
-    "servicios": "Servicios",
-    "informacionUtil": "Información útil",
-    "requisitos": "Requisitos",
+    "company": "La empresa",
+    "services": "Servicios",
+    "usefulInfo": "Información útil",
+    "requirements": "Requisitos",
     "links": "Links"
   },
   "common": {
@@ -15,16 +15,16 @@
     "skipToContent": "Saltar al contenido",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "mainNav": "Principal",
-    "language": "Idioma",
+    "mainNavLabel": "Principal",
+    "languageSelectorLabel": "Idioma",
     "logoLabel": "Lovey & Gancedo — ir al inicio"
   },
   "footer": {
-    "note": "Propiedad intelectual desde 1936.",
+    "tagline": "Propiedad intelectual desde 1936.",
     "navLabel": "Pie de página",
-    "sections": "Secciones",
-    "contact": "Contacto",
-    "language": "Idioma",
+    "sectionsTitle": "Secciones",
+    "contactTitle": "Contacto",
+    "languageTitle": "Idioma",
     "rights": "Todos los derechos reservados."
   },
   "home": {
@@ -33,22 +33,22 @@
     "viewServices": "Ver servicios",
     "introEyebrow": "El estudio",
     "introTitle": "Introducción",
-    "intro": [
+    "introParagraphs": [
       "Somos un estudio dedicado a la propiedad intelectual. Asesoramos a empresas e inventores en la protección de sus marcas, patentes, modelos y diseños industriales.",
       "Cuidar el patrimonio industrial e intelectual de nuestros clientes es el centro de nuestro trabajo, con atención personalizada y seguimiento de cada trámite."
     ],
     "exploreEyebrow": "Explorar",
     "exploreTitle": "Nuestras secciones",
-    "cardHints": {
-      "servicios": "Marcas, patentes, modelos, diseños y derechos de autor.",
-      "informacionUtil": "Legislación, clasificaciones y boletines.",
-      "requisitos": "Documentación necesaria para cada trámite.",
+    "sectionHints": {
+      "services": "Marcas, patentes, modelos, diseños y derechos de autor.",
+      "usefulInfo": "Legislación, clasificaciones y boletines.",
+      "requirements": "Documentación necesaria para cada trámite.",
       "links": "Organismos nacionales e internacionales."
     },
     "contactEyebrow": "Contacto",
     "contactTitle": "Comuníquese con el estudio"
   },
-  "empresa": {
+  "company": {
     "title": "La empresa",
     "eyebrow": "Lovey & Gancedo",
     "paragraphs": [
@@ -58,7 +58,7 @@
       "Cuando un proyecto trasciende las fronteras, coordinamos la gestión de los derechos en otros países junto con profesionales especializados."
     ]
   },
-  "servicios": {
+  "services": {
     "title": "Servicios",
     "eyebrow": "Áreas de trabajo",
     "areas": [
@@ -123,7 +123,7 @@
       }
     ]
   },
-  "informacionUtil": {
+  "usefulInfo": {
     "title": "Información útil",
     "eyebrow": "Consulta y normativa",
     "groups": [
@@ -164,10 +164,10 @@
       }
     ]
   },
-  "requisitos": {
+  "requirements": {
     "title": "Requisitos",
     "eyebrow": "Documentación necesaria",
-    "tramites": [
+    "procedures": [
       {
         "title": "Registro de marcas",
         "items": [
@@ -214,40 +214,42 @@
         ]
       }
     ],
-    "poderesTitle": "Poderes",
-    "poderesText": "Contamos con modelos de poder en distintos idiomas. Consúltenos y le enviaremos el que corresponda.",
-    "poderes": [
-      "Poder en español",
-      "Poder en portugués",
-      "Poder en inglés",
-      "Poder en francés"
-    ]
+    "powersOfAttorney": {
+      "title": "Poderes",
+      "text": "Contamos con modelos de poder en distintos idiomas. Consúltenos y le enviaremos el que corresponda.",
+      "items": [
+        "Poder en español",
+        "Poder en portugués",
+        "Poder en inglés",
+        "Poder en francés"
+      ]
+    }
   },
   "links": {
     "title": "Links",
     "eyebrow": "Organismos de referencia",
-    "visit": "Visitar sitio",
-    "newTab": "(se abre en una pestaña nueva)",
-    "organismos": {
+    "visitSite": "Visitar sitio",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "offices": {
       "inpi": {
-        "sigla": "INPI",
-        "nombre": "Instituto Nacional de la Propiedad Industrial",
-        "descripcion": "Organismo argentino a cargo del registro de marcas y patentes."
+        "acronym": "INPI",
+        "name": "Instituto Nacional de la Propiedad Industrial",
+        "description": "Organismo argentino a cargo del registro de marcas y patentes."
       },
       "ompi": {
-        "sigla": "OMPI",
-        "nombre": "Organización Mundial de la Propiedad Intelectual",
-        "descripcion": "Organismo internacional de referencia en propiedad intelectual."
+        "acronym": "OMPI",
+        "name": "Organización Mundial de la Propiedad Intelectual",
+        "description": "Organismo internacional de referencia en propiedad intelectual."
       },
       "epo": {
-        "sigla": "EPO",
-        "nombre": "European Patent Office",
-        "descripcion": "Oficina Europea de Patentes."
+        "acronym": "EPO",
+        "name": "European Patent Office",
+        "description": "Oficina Europea de Patentes."
       },
       "uspto": {
-        "sigla": "USPTO",
-        "nombre": "United States Patent and Trademark Office",
-        "descripcion": "Oficina de Patentes y Marcas de los Estados Unidos."
+        "acronym": "USPTO",
+        "name": "United States Patent and Trademark Office",
+        "description": "Oficina de Patentes y Marcas de los Estados Unidos."
       }
     }
   },

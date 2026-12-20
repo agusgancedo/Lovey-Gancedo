@@ -1,7 +1,3 @@
-/* Paleta extraída del sitio original (loveygancedo.com.ar):
-   crema #f0e3ce (fondo/theme-color), arena #e9d4af y #ddc69b (secciones y bordes),
-   tinta #161616 (botones/textos), gris cálido #4b4843 (texto secundario).
-   Acento bordó y latón: aproximados visualmente de la imagen institucional (mazo y balanza). */
 :root {
   --color-primary: #161616;
   --color-secondary: #e9d4af;

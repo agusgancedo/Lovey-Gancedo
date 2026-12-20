@@ -4,6 +4,8 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import { useLanguage } from '../i18n/context.js'
 
+const MAIN_CONTENT_ID = 'contenido'
+
 function useScrollOnNavigate(pathname, hash) {
   useEffect(() => {
     if (hash) {
@@ -21,9 +23,9 @@ export default function PageLayout() {
 
   return (
     <div className="app">
-      <a href="#contenido" className="skip-link">{t.common.skipToContent}</a>
+      <a href={`#${MAIN_CONTENT_ID}`} className="skip-link">{t.common.skipToContent}</a>
       <Header />
-      <main id="contenido" tabIndex={-1}>
+      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
         <div key={pathname} className="page-transition">
           <Outlet />
         </div>

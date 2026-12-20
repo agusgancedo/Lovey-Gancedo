@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Phone, Mail } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import heroImage from '../assets/images/hero-estudio.jpg'
 import Reveal from '../components/Reveal.jsx'
-import { navItems, contactInfo } from '../data/navigation.js'
+import ContactItems from '../components/ContactItems.jsx'
+import { sections, contactSectionPath } from '../data/sections.js'
 import { useLanguage } from '../i18n/context.js'
+import { cardNumber, staggerDelay } from '../utils/cards.js'
 
-const serviceCards = navItems.filter((i) => i.to !== '/empresa')
+const sectionsExceptCompany = sections.filter((section) => section.id !== 'company')
 
 export default function Home() {
   const { t } = useLanguage()
@@ -29,7 +31,7 @@ export default function Home() {
           <p className="hero__lead">{page.lead}</p>
           <div className="hero__actions">
             <Link to="/servicios" className="btn btn--accent">{page.viewServices} <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link to="/#contacto" className="btn btn--outline-light">{t.common.contact}</Link>
+            <Link to={contactSectionPath} className="btn btn--outline-light">{t.common.contact}</Link>
           </div>
         </div>
       </section>
@@ -42,8 +44,8 @@ export default function Home() {
             <span className="rule" aria-hidden="true" />
           </Reveal>
           <Reveal className="prose prose--lead intro__body" delay={120}>
-            {page.intro.map((text) => (
-              <p key={text}>{text}</p>
+            {page.introParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </Reveal>
         </div>
@@ -57,12 +59,12 @@ export default function Home() {
             <span className="rule" aria-hidden="true" />
           </Reveal>
           <ul className="cards">
-            {serviceCards.map(({ to, id }, i) => (
-              <Reveal as="li" key={to} delay={i * 90}>
-                <Link to={to} className="card">
-                  <span className="card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {sectionsExceptCompany.map(({ path, id }, index) => (
+              <Reveal as="li" key={path} delay={staggerDelay(index)}>
+                <Link to={path} className="card">
+                  <span className="card__num" aria-hidden="true">{cardNumber(index)}</span>
                   <span className="card__label">{t.nav[id]}</span>
-                  <span className="card__hint">{page.cardHints[id]}</span>
+                  <span className="card__hint">{page.sectionHints[id]}</span>
                   <ArrowRight className="card__arrow" size={22} aria-hidden="true" />
                 </Link>
               </Reveal>
@@ -79,9 +81,7 @@ export default function Home() {
             <span className="rule rule--light" aria-hidden="true" />
           </Reveal>
           <Reveal as="ul" className="contact__list" delay={120}>
-            <li><MapPin size={22} aria-hidden="true" /><span>{contactInfo.address}</span></li>
-            <li><Phone size={22} aria-hidden="true" /><span>{contactInfo.phone}</span></li>
-            <li><Mail size={22} aria-hidden="true" /><a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a></li>
+            <ContactItems iconSize={22} />
           </Reveal>
         </div>
       </section>

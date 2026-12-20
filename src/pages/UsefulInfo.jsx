@@ -1,22 +1,17 @@
 import InnerPage from '../components/InnerPage.jsx'
 import InfoCard from '../components/InfoCard.jsx'
 import { useLanguage } from '../i18n/context.js'
+import { twoColumnStaggerDelay } from '../utils/cards.js'
 
-export default function Servicios() {
+export default function UsefulInfo() {
   const { t } = useLanguage()
-  const page = t.servicios
+  const page = t.usefulInfo
 
   return (
     <InnerPage title={page.title} eyebrow={page.eyebrow}>
       <div className="card-grid">
-        {page.areas.map((area, i) => (
-          <InfoCard
-            key={area.title}
-            number={String(i + 1).padStart(2, '0')}
-            title={area.title}
-            items={area.items}
-            delay={(i % 2) * 90}
-          />
+        {page.groups.map((group, index) => (
+          <InfoCard key={group.title} title={group.title} items={group.items} delay={twoColumnStaggerDelay(index)} />
         ))}
       </div>
     </InnerPage>

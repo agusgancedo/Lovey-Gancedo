@@ -1,44 +1,52 @@
 import { useEffect, useMemo, useState } from 'react'
 import { LanguageContext } from './context.js'
+import { languages } from './languages.js'
 import es from './es.json'
 import en from './en.json'
-import { languages } from '../data/navigation.js'
 
-const translations = { es, en }
+const textsByLanguage = { es, en }
 const STORAGE_KEY = 'lg-lang'
-const DEFAULT_LANG = 'es'
+const DEFAULT_LANGUAGE = 'es'
 
-function readStoredLang() {
+const isSupported = (code) => code in textsByLanguage
+
+function readSavedLanguage() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return stored in translations ? stored : DEFAULT_LANG
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return isSupported(saved) ? saved : DEFAULT_LANGUAGE
   } catch {
-    return DEFAULT_LANG
+    return DEFAULT_LANGUAGE
   }
 }
 
-export default function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(readStoredLang)
-  const t = translations[lang]
+function saveLanguageIfPossible(code) {
+  try {
+    localStorage.setItem(STORAGE_KEY, code)
+  } catch {
+    return
+  }
+}
 
-  useEffect(() => {
-    document.documentElement.lang = languages.find((l) => l.code === lang).htmlLang
-    document.title = t.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [t, lang])
+function syncDocumentMetadata(code, texts) {
+  document.documentElement.lang = languages.find((language) => language.code === code).htmlLang
+  document.title = texts.meta.title
+  document.querySelector('meta[name="description"]')?.setAttribute('content', texts.meta.description)
+}
+
+export default function LanguageProvider({ children }) {
+  const [lang, setLangState] = useState(readSavedLanguage)
+  const t = textsByLanguage[lang]
+
+  useEffect(() => syncDocumentMetadata(lang, t), [lang, t])
 
   const value = useMemo(
     () => ({
       lang,
       t,
       setLang: (code) => {
-        if (!(code in translations)) return
+        if (!isSupported(code)) return
         setLangState(code)
-        try {
-          localStorage.setItem(STORAGE_KEY, code)
-        } catch {
-          // Sin localStorage (modo privado, etc.): el idioma vale solo para esta visita.
-        }
+        saveLanguageIfPossible(code)
       },
     }),
     [lang, t],

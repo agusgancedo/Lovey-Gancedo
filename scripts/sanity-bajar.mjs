@@ -1,51 +1,45 @@
-// Baja los textos publicados en Sanity y los escribe en src/i18n/es.json y en.json.
-// En Vercel corre antes de cada build (prebuild). En local: npm run textos:bajar.
-// Si a Sanity le falta algún campo, se conserva el valor que ya estaba en el JSON.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { LANGS, docId, sanityClient } from './sanity-common.mjs'
+import { LANGUAGES, textsDocumentId, textsFileUrl, createSanityClient } from './sanity-common.mjs'
 
-const onVercel = Boolean(process.env.VERCEL)
+const isVercelBuild = Boolean(process.env.VERCEL)
 const isPrebuild = process.argv.includes('--prebuild')
 
-if (isPrebuild && !onVercel) {
+if (isPrebuild && !isVercelBuild) {
   console.log('[textos] Build local: se usan los JSON del repo (para traer los de Sanity: npm run textos:bajar).')
   process.exit(0)
 }
 
-function fail(message) {
+function exitWithError(message) {
   console.error(`[textos] ${message}`)
-  // En Vercel se corta el build: así sigue online la versión anterior en lugar de publicar textos viejos.
   process.exit(1)
 }
 
-// Toma de Sanity solo lo que existe en la estructura del sitio.
-function merge(base, remote) {
-  if (typeof base === 'string') return typeof remote === 'string' && remote.trim() ? remote : base
-  if (Array.isArray(base)) {
-    if (!Array.isArray(remote) || remote.length === 0) return base
-    const template = base[0]
-    return remote.map((item) => (typeof template === 'string' ? merge('', item) || '' : merge(template, item))).filter(
-      (item) => item !== '',
-    )
+const hasText = (value) => typeof value === 'string' && value.trim() !== ''
+
+function mergeKnownFields(local, remote) {
+  if (typeof local === 'string') return hasText(remote) ? remote : local
+  if (Array.isArray(local)) {
+    if (!Array.isArray(remote) || remote.length === 0) return local
+    const isListOfStrings = typeof local[0] === 'string'
+    return isListOfStrings ? remote.filter(hasText) : remote.map((item) => mergeKnownFields(local[0], item))
   }
-  return Object.fromEntries(Object.entries(base).map(([k, v]) => [k, merge(v, remote?.[k])]))
+  return Object.fromEntries(Object.entries(local).map(([key, value]) => [key, mergeKnownFields(value, remote?.[key])]))
 }
 
-const client = sanityClient()
-if (!client) fail('Faltan SANITY_API_PROJECT_ID, SANITY_API_DATASET o SANITY_API_READ_TOKEN.')
+const client = createSanityClient()
+if (!client) exitWithError('Faltan SANITY_API_PROJECT_ID, SANITY_API_DATASET o SANITY_API_READ_TOKEN.')
 
-let docs
+let publishedDocuments
 try {
-  docs = await client.fetch('*[_id in $ids]', { ids: LANGS.map(docId) })
+  publishedDocuments = await client.fetch('*[_id in $ids]', { ids: LANGUAGES.map(textsDocumentId) })
 } catch (error) {
-  fail(`No se pudo leer Sanity: ${error.message}`)
+  exitWithError(`No se pudo leer Sanity: ${error.message}`)
 }
 
-for (const lang of LANGS) {
-  const remote = docs.find((d) => d._id === docId(lang))
-  if (!remote) fail(`No existe el documento ${docId(lang)} en Sanity.`)
-  const file = new URL(`../src/i18n/${lang}.json`, import.meta.url)
-  const base = JSON.parse(readFileSync(file, 'utf8'))
-  writeFileSync(file, JSON.stringify(merge(base, remote), null, 2) + '\n')
+for (const lang of LANGUAGES) {
+  const remoteTexts = publishedDocuments.find((document) => document._id === textsDocumentId(lang))
+  if (!remoteTexts) exitWithError(`No existe el documento ${textsDocumentId(lang)} en Sanity.`)
+  const localTexts = JSON.parse(readFileSync(textsFileUrl(lang), 'utf8'))
+  writeFileSync(textsFileUrl(lang), JSON.stringify(mergeKnownFields(localTexts, remoteTexts), null, 2) + '\n')
   console.log(`[textos] ${lang}.json actualizado desde Sanity`)
 }
