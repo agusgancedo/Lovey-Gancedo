@@ -57,12 +57,12 @@ export default function Home() {
             <span className="rule" aria-hidden="true" />
           </Reveal>
           <ul className="cards">
-            {serviceCards.map(({ to }, i) => (
+            {serviceCards.map(({ to, id }, i) => (
               <Reveal as="li" key={to} delay={i * 90}>
                 <Link to={to} className="card">
                   <span className="card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="card__label">{t.nav[to]}</span>
-                  <span className="card__hint">{page.cardHints[to]}</span>
+                  <span className="card__label">{t.nav[id]}</span>
+                  <span className="card__hint">{page.cardHints[id]}</span>
                   <ArrowRight className="card__arrow" size={22} aria-hidden="true" />
                 </Link>
               </Reveal>

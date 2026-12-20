@@ -20,9 +20,9 @@ export default function Footer() {
         <nav aria-label={t.footer.navLabel}>
           <h2 className="site-footer__title">{t.footer.sections}</h2>
           <ul className="site-footer__list">
-            {navItems.map(({ to }) => (
+            {navItems.map(({ to, id }) => (
               <li key={to}>
-                <Link to={to}>{t.nav[to]}</Link>
+                <Link to={to}>{t.nav[id]}</Link>
               </li>
             ))}
           </ul>

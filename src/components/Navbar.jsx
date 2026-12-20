@@ -7,14 +7,14 @@ export default function Navbar({ className = 'navbar', onNavigate }) {
   return (
     <nav className={className} aria-label={t.common.mainNav}>
       <ul className="navbar__list">
-        {navItems.map(({ to }) => (
+        {navItems.map(({ to, id }) => (
           <li key={to}>
             <NavLink
               to={to}
               className={({ isActive }) => `navbar__link${isActive ? ' is-active' : ''}`}
               onClick={onNavigate}
             >
-              {t.nav[to]}
+              {t.nav[id]}
             </NavLink>
           </li>
         ))}

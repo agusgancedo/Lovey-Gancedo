@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { LanguageContext } from './context.js'
-import es from './es.js'
-import en from './en.js'
+import es from './es.json'
+import en from './en.json'
+import { languages } from '../data/navigation.js'
 
 const translations = { es, en }
 const STORAGE_KEY = 'lg-lang'
@@ -21,10 +22,10 @@ export default function LanguageProvider({ children }) {
   const t = translations[lang]
 
   useEffect(() => {
-    document.documentElement.lang = t.meta.htmlLang
+    document.documentElement.lang = languages.find((l) => l.code === lang).htmlLang
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [t])
+  }, [t, lang])
 
   const value = useMemo(
     () => ({

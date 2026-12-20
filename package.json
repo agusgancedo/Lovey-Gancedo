@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node --env-file-if-exists=.env.local scripts/sanity-bajar.mjs --prebuild",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "textos:bajar": "node --env-file-if-exists=.env.local scripts/sanity-bajar.mjs",
+    "textos:subir": "node --env-file-if-exists=.env.local scripts/sanity-subir.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.66.0",
@@ -16,6 +19,7 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@sanity/client": "^7.28.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
