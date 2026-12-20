@@ -1,5 +1,6 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
+import { esESLocale } from '@sanity/locale-es-es'
 import { schemaTypes } from './schemaTypes/index.js'
 import { projectId, dataset } from './env.js'
 
@@ -17,6 +18,7 @@ export default defineConfig({
   projectId,
   dataset,
   plugins: [
+    esESLocale(),
     structureTool({
       structure: (S) =>
         S.list()

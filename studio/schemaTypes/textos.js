@@ -1,5 +1,6 @@
 import { defineType } from 'sanity'
 import spanishTexts from '../../src/i18n/es.json'
+import { isHiddenFromEditors, isParagraphList } from '../../src/i18n/editorFields.js'
 
 const FIELD_LABELS_BY_PATH = {
   meta: 'Pestaña del navegador y buscadores',
@@ -11,23 +12,15 @@ const FIELD_LABELS_BY_PATH = {
   'nav.usefulInfo': 'Información útil',
   'nav.requirements': 'Requisitos',
   'nav.links': 'Links',
-  common: 'Textos generales',
+  common: 'Botones',
   'common.contact': 'Botón "Contacto"',
-  'common.skipToContent': 'Saltar al contenido (accesibilidad)',
-  'common.openMenu': 'Abrir menú (accesibilidad)',
-  'common.closeMenu': 'Cerrar menú (accesibilidad)',
-  'common.mainNavLabel': 'Nombre del menú (accesibilidad)',
-  'common.languageSelectorLabel': 'Nombre del selector de idioma (accesibilidad)',
-  'common.logoLabel': 'Logo (accesibilidad)',
   footer: 'Pie de página',
   'footer.tagline': 'Frase debajo del logo',
-  'footer.navLabel': 'Nombre del pie (accesibilidad)',
   'footer.sectionsTitle': 'Título "Secciones"',
   'footer.contactTitle': 'Título "Contacto"',
   'footer.languageTitle': 'Título "Idioma"',
   'footer.rights': 'Derechos reservados',
   home: 'Inicio',
-  'home.heroAlt': 'Descripción de la foto principal (accesibilidad)',
   'home.lead': 'Subtítulo de la portada',
   'home.viewServices': 'Botón "Ver servicios"',
   'home.introEyebrow': 'Introducción: antetítulo',
@@ -61,14 +54,11 @@ const FIELD_LABELS_BY_PATH = {
   'requirements.powersOfAttorney.items': 'Lista',
   links: 'Links',
   'links.visitSite': 'Botón "Visitar sitio"',
-  'links.opensInNewTab': 'Aviso "se abre en una pestaña nueva" (accesibilidad)',
   'links.offices': 'Organismos',
   'links.offices.inpi': 'INPI',
   'links.offices.ompi': 'OMPI / WIPO',
   'links.offices.epo': 'EPO',
   'links.offices.uspto': 'USPTO',
-  notFound: 'Página no encontrada (404)',
-  'notFound.back': 'Botón "Volver al inicio"',
 }
 
 const FIELD_LABELS_BY_NAME = {
@@ -79,55 +69,72 @@ const FIELD_LABELS_BY_NAME = {
   description: 'Descripción',
 }
 
+const PAGE_TABS = [
+  { name: 'home', title: 'Inicio', default: true },
+  { name: 'company', title: 'La empresa' },
+  { name: 'services', title: 'Servicios' },
+  { name: 'usefulInfo', title: 'Información útil' },
+  { name: 'requirements', title: 'Requisitos' },
+  { name: 'links', title: 'Links' },
+  { name: 'general', title: 'Menú y pie de página' },
+]
+
 const LONG_TEXT_MIN_LENGTH = 70
 
 const labelFor = (path, name) => FIELD_LABELS_BY_PATH[path] ?? FIELD_LABELS_BY_NAME[name] ?? name
-const isTopLevel = (path) => !path.includes('.')
+const tabFor = (key) => (PAGE_TABS.some((tab) => tab.name === key) ? key : 'general')
+const required = (rule) => rule.required()
+
+function textField(name, title, value) {
+  const isLong = value.length > LONG_TEXT_MIN_LENGTH
+  return { name, title, type: isLong ? 'text' : 'string', ...(isLong && { rows: 3 }), validation: required }
+}
+
+function listAsTextField(name, title, items, path) {
+  const isParagraphs = isParagraphList(path)
+  return {
+    name,
+    title,
+    type: 'text',
+    rows: isParagraphs ? items.length * 4 : items.length + 1,
+    description: isParagraphs ? 'Separá los párrafos con una línea en blanco.' : 'Un ítem por línea.',
+    validation: required,
+  }
+}
+
+function fieldsOf(object, parentPath) {
+  return Object.entries(object)
+    .map(([key, value]) => [key, value, parentPath ? `${parentPath}.${key}` : key])
+    .filter(([, , path]) => !isHiddenFromEditors(path))
+    .map(([key, value, path]) => fieldFor(key, value, path))
+}
 
 function fieldFor(name, value, path) {
   const title = labelFor(path, name)
 
-  if (typeof value === 'string') {
-    const isLong = value.length > LONG_TEXT_MIN_LENGTH
-    return {
-      name,
-      title,
-      type: isLong ? 'text' : 'string',
-      ...(isLong && { rows: 3 }),
-      validation: (rule) => rule.required(),
-    }
-  }
+  if (typeof value === 'string') return textField(name, title, value)
 
   if (Array.isArray(value)) {
     const sample = value[0]
-    const of =
-      typeof sample === 'string'
-        ? [{ type: 'text', rows: 2 }]
-        : [
-            {
-              type: 'object',
-              name: 'item',
-              fields: Object.entries(sample).map(([key, child]) => fieldFor(key, child, `${path}[].${key}`)),
-              preview: { select: { title: 'title' } },
-            },
-          ]
-    return { name, title, type: 'array', of, validation: (rule) => rule.required().min(1) }
+    if (typeof sample === 'string') return listAsTextField(name, title, value, path)
+    return {
+      name,
+      title,
+      type: 'array',
+      of: [{ type: 'object', name: 'item', fields: fieldsOf(sample, `${path}[]`), preview: { select: { title: 'title' } } }],
+      validation: (rule) => rule.required().min(1),
+    }
   }
 
-  return {
-    name,
-    title,
-    type: 'object',
-    options: { collapsible: true, collapsed: isTopLevel(path) },
-    fields: Object.entries(value).map(([key, child]) => fieldFor(key, child, `${path}.${key}`)),
-  }
+  return { name, title, type: 'object', fields: fieldsOf(value, path) }
 }
 
 export default defineType({
   name: 'textos',
   title: 'Textos del sitio',
   type: 'document',
-  fields: Object.entries(spanishTexts).map(([key, value]) => fieldFor(key, value, key)),
+  groups: PAGE_TABS,
+  fields: fieldsOf(spanishTexts, '').map((field) => ({ ...field, group: tabFor(field.name) })),
   preview: {
     select: { id: '_id' },
     prepare: ({ id }) => ({ title: id?.endsWith('en') ? 'Textos en inglés' : 'Textos en español' }),

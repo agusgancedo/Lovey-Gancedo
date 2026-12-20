@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { LANGUAGES, textsDocumentId, textsFileUrl, createSanityClient } from './sanity-common.mjs'
+import { textToList } from '../src/i18n/editorFields.js'
 
 const isVercelBuild = Boolean(process.env.VERCEL)
 const isPrebuild = process.argv.includes('--prebuild')
@@ -19,8 +20,9 @@ const hasText = (value) => typeof value === 'string' && value.trim() !== ''
 function mergeKnownFields(local, remote) {
   if (typeof local === 'string') return hasText(remote) ? remote : local
   if (Array.isArray(local)) {
-    if (!Array.isArray(remote) || remote.length === 0) return local
     const isListOfStrings = typeof local[0] === 'string'
+    if (isListOfStrings && hasText(remote)) return textToList(remote)
+    if (!Array.isArray(remote) || remote.length === 0) return local
     return isListOfStrings ? remote.filter(hasText) : remote.map((item) => mergeKnownFields(local[0], item))
   }
   return Object.fromEntries(Object.entries(local).map(([key, value]) => [key, mergeKnownFields(value, remote?.[key])]))
