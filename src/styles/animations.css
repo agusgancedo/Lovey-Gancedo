@@ -1,4 +1,3 @@
-/* Animaciones sutiles: solo transform y opacity. Se activan únicamente si el usuario no pidió movimiento reducido. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes fade-up {
     from {
@@ -20,7 +19,6 @@
     }
   }
 
-  /* Hero: imagen y secuencia de entrada (eyebrow → título → regla → descripción → botones) */
   .hero__image {
     animation: fade-in 1.4s ease-out both;
   }
@@ -43,7 +41,6 @@
     animation-delay: 0.78s;
   }
 
-  /* Secciones al hacer scroll (ver Reveal.jsx) */
   .reveal {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
@@ -56,7 +53,6 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* Transición entre rutas: rápida, solo opacidad y un desplazamiento mínimo */
   .page-transition {
     animation: fade-up 0.35s ease-out both;
   }

@@ -2,15 +2,15 @@ import InnerPage from '../components/InnerPage.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useLanguage } from '../i18n/context.js'
 
-export default function Empresa() {
+export default function Company() {
   const { t } = useLanguage()
-  const page = t.empresa
+  const page = t.company
 
   return (
     <InnerPage title={page.title} eyebrow={page.eyebrow}>
       <Reveal className="prose prose--lead">
-        {page.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
+        {page.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
         ))}
       </Reveal>
     </InnerPage>
