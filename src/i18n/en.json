@@ -4,10 +4,10 @@
     "description": "Lovey & Gancedo — Intellectual property law firm since 1936. Trademarks and patents."
   },
   "nav": {
-    "empresa": "The firm",
-    "servicios": "Services",
-    "informacionUtil": "Useful information",
-    "requisitos": "Requirements",
+    "company": "The firm",
+    "services": "Services",
+    "usefulInfo": "Useful information",
+    "requirements": "Requirements",
     "links": "Links"
   },
   "common": {
@@ -15,16 +15,16 @@
     "skipToContent": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mainNav": "Main",
-    "language": "Language",
+    "mainNavLabel": "Main",
+    "languageSelectorLabel": "Language",
     "logoLabel": "Lovey & Gancedo — go to home page"
   },
   "footer": {
-    "note": "Intellectual property since 1936.",
+    "tagline": "Intellectual property since 1936.",
     "navLabel": "Footer",
-    "sections": "Sections",
-    "contact": "Contact",
-    "language": "Language",
+    "sectionsTitle": "Sections",
+    "contactTitle": "Contact",
+    "languageTitle": "Language",
     "rights": "All rights reserved."
   },
   "home": {
@@ -33,22 +33,22 @@
     "viewServices": "View services",
     "introEyebrow": "The firm",
     "introTitle": "Introduction",
-    "intro": [
+    "introParagraphs": [
       "We are a law firm devoted to intellectual property. We advise companies and inventors on the protection of their trademarks, patents, utility models and industrial designs.",
       "Safeguarding our clients’ industrial and intellectual assets is at the heart of our work, with personalized attention and close follow-up of every filing."
     ],
     "exploreEyebrow": "Explore",
     "exploreTitle": "Our sections",
-    "cardHints": {
-      "servicios": "Trademarks, patents, models, designs and copyright.",
-      "informacionUtil": "Legislation, classifications and gazettes.",
-      "requisitos": "Documents required for each filing.",
+    "sectionHints": {
+      "services": "Trademarks, patents, models, designs and copyright.",
+      "usefulInfo": "Legislation, classifications and gazettes.",
+      "requirements": "Documents required for each filing.",
       "links": "National and international offices."
     },
     "contactEyebrow": "Contact",
     "contactTitle": "Get in touch with the firm"
   },
-  "empresa": {
+  "company": {
     "title": "The firm",
     "eyebrow": "Lovey & Gancedo",
     "paragraphs": [
@@ -58,7 +58,7 @@
       "When a project crosses borders, we coordinate the management of rights in other countries together with specialized professionals."
     ]
   },
-  "servicios": {
+  "services": {
     "title": "Services",
     "eyebrow": "Practice areas",
     "areas": [
@@ -123,7 +123,7 @@
       }
     ]
   },
-  "informacionUtil": {
+  "usefulInfo": {
     "title": "Useful information",
     "eyebrow": "Resources and regulations",
     "groups": [
@@ -164,10 +164,10 @@
       }
     ]
   },
-  "requisitos": {
+  "requirements": {
     "title": "Requirements",
     "eyebrow": "Required documents",
-    "tramites": [
+    "procedures": [
       {
         "title": "Trademark registration",
         "items": [
@@ -214,40 +214,42 @@
         ]
       }
     ],
-    "poderesTitle": "Powers of attorney",
-    "poderesText": "We have power of attorney templates in several languages. Contact us and we will send you the one you need.",
-    "poderes": [
-      "Power of attorney in Spanish",
-      "Power of attorney in Portuguese",
-      "Power of attorney in English",
-      "Power of attorney in French"
-    ]
+    "powersOfAttorney": {
+      "title": "Powers of attorney",
+      "text": "We have power of attorney templates in several languages. Contact us and we will send you the one you need.",
+      "items": [
+        "Power of attorney in Spanish",
+        "Power of attorney in Portuguese",
+        "Power of attorney in English",
+        "Power of attorney in French"
+      ]
+    }
   },
   "links": {
     "title": "Links",
     "eyebrow": "Reference offices",
-    "visit": "Visit website",
-    "newTab": "(opens in a new tab)",
-    "organismos": {
+    "visitSite": "Visit website",
+    "opensInNewTab": "(opens in a new tab)",
+    "offices": {
       "inpi": {
-        "sigla": "INPI",
-        "nombre": "National Institute of Industrial Property (Argentina)",
-        "descripcion": "Argentine office in charge of trademark and patent registration."
+        "acronym": "INPI",
+        "name": "National Institute of Industrial Property (Argentina)",
+        "description": "Argentine office in charge of trademark and patent registration."
       },
       "ompi": {
-        "sigla": "WIPO",
-        "nombre": "World Intellectual Property Organization",
-        "descripcion": "Leading international organization for intellectual property."
+        "acronym": "WIPO",
+        "name": "World Intellectual Property Organization",
+        "description": "Leading international organization for intellectual property."
       },
       "epo": {
-        "sigla": "EPO",
-        "nombre": "European Patent Office",
-        "descripcion": "Patent office of the European Patent Organisation."
+        "acronym": "EPO",
+        "name": "European Patent Office",
+        "description": "Patent office of the European Patent Organisation."
       },
       "uspto": {
-        "sigla": "USPTO",
-        "nombre": "United States Patent and Trademark Office",
-        "descripcion": "Patent and trademark office of the United States."
+        "acronym": "USPTO",
+        "name": "United States Patent and Trademark Office",
+        "description": "Patent and trademark office of the United States."
       }
     }
   },

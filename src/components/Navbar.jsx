@@ -1,16 +1,16 @@
 import { NavLink } from 'react-router-dom'
-import { navItems } from '../data/navigation.js'
+import { sections } from '../data/sections.js'
 import { useLanguage } from '../i18n/context.js'
 
 export default function Navbar({ className = 'navbar', onNavigate }) {
   const { t } = useLanguage()
   return (
-    <nav className={className} aria-label={t.common.mainNav}>
+    <nav className={className} aria-label={t.common.mainNavLabel}>
       <ul className="navbar__list">
-        {navItems.map(({ to, id }) => (
-          <li key={to}>
+        {sections.map(({ path, id }) => (
+          <li key={path}>
             <NavLink
-              to={to}
+              to={path}
               className={({ isActive }) => `navbar__link${isActive ? ' is-active' : ''}`}
               onClick={onNavigate}
             >

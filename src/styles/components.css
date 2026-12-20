@@ -1,10 +1,10 @@
-/* ---------- Logo ---------- */
 .logo {
   white-space: nowrap;
   display: inline-flex;
   flex-direction: column;
   text-decoration: none;
   line-height: 1.1;
+  color: var(--color-text-on-dark);
 }
 .logo__name {
   font-family: var(--font-display);
@@ -19,11 +19,6 @@
   margin-top: 0.3rem;
   color: var(--color-brass);
 }
-.logo--light {
-  color: var(--color-text-on-dark);
-}
-
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -69,7 +64,6 @@
   border-color: var(--color-secondary);
 }
 
-/* ---------- Header ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -94,7 +88,6 @@
   padding-inline: 1.2rem;
 }
 
-/* ---------- Navbar ---------- */
 .navbar__list {
   display: flex;
   gap: 0.25rem;
@@ -137,7 +130,6 @@
   outline-color: var(--color-secondary);
 }
 
-/* ---------- Language selector ---------- */
 .lang {
   display: inline-flex;
   border: 1px solid rgba(240, 227, 206, 0.35);
@@ -168,7 +160,6 @@
   color: var(--color-primary);
 }
 
-/* ---------- Mobile menu ---------- */
 .menu-toggle {
   display: none;
   align-items: center;
@@ -187,7 +178,6 @@
   display: none;
 }
 
-/* ---------- Footer ---------- */
 .site-footer {
   background: var(--color-primary);
   color: var(--color-text-on-dark);

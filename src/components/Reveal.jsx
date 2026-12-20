@@ -1,30 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Aparición suave al entrar en el viewport. Se dispara una sola vez por elemento.
+const VISIBILITY_THRESHOLD = 0.15
+const BOTTOM_MARGIN = '0px 0px -8% 0px'
+
+const observerUnsupported = () => typeof IntersectionObserver === 'undefined'
+
 export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
+  const elementRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(observerUnsupported)
 
   useEffect(() => {
-    const node = ref.current
-    if (!node || visible) return undefined
+    const element = elementRef.current
+    if (!element || isVisible) return undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
+        if (!entry.isIntersecting) return
+        setIsVisible(true)
+        observer.disconnect()
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+      { threshold: VISIBILITY_THRESHOLD, rootMargin: BOTTOM_MARGIN },
     )
-    observer.observe(node)
+    observer.observe(element)
     return () => observer.disconnect()
-  }, [visible])
+  }, [isVisible])
+
+  const classes = ['reveal', isVisible && 'is-visible', className].filter(Boolean).join(' ')
 
   return (
     <Tag
-      ref={ref}
-      className={`reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
+      ref={elementRef}
+      className={classes}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       {...rest}
     >
