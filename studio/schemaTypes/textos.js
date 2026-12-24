@@ -7,7 +7,7 @@ const FIELD_LABELS_BY_PATH = {
   'meta.title': 'Título de la pestaña',
   'meta.description': 'Descripción para buscadores',
   nav: 'Menú',
-  'nav.company': 'La empresa',
+  'nav.company': 'La Firma',
   'nav.services': 'Servicios',
   'nav.usefulInfo': 'Información útil',
   'nav.requirements': 'Requisitos',
@@ -68,7 +68,7 @@ const FIELD_LABELS_BY_NAME = {
 
 const PAGE_TABS = [
   { name: 'home', title: 'Inicio', default: true },
-  { name: 'company', title: 'La empresa' },
+  { name: 'company', title: 'La Firma' },
   { name: 'services', title: 'Servicios' },
   { name: 'usefulInfo', title: 'Información útil' },
   { name: 'requirements', title: 'Requisitos' },
