@@ -8,7 +8,7 @@ export default function Company() {
 
   return (
     <InnerPage title={page.title} eyebrow={page.eyebrow}>
-      <Reveal className="prose prose--lead">
+      <Reveal className="prose prose--all-lead">
         {page.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

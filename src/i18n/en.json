@@ -31,14 +31,8 @@
     "heroAlt": "Judge's gavel and scales on a desk, with a library in the background",
     "lead": "Trademarks and patents.",
     "viewServices": "View services",
-    "introEyebrow": "The firm",
-    "introTitle": "Introduction",
-    "introParagraphs": [
-      "We are a law firm devoted to intellectual property. We advise companies and inventors on the protection of their trademarks, patents, utility models and industrial designs.",
-      "Safeguarding our clients’ industrial and intellectual assets is at the heart of our work, with personalized attention and close follow-up of every filing."
-    ],
     "exploreEyebrow": "Explore",
-    "exploreTitle": "Our sections",
+    "exploreTitle": "Sections",
     "sectionHints": {
       "services": "Trademarks, patents, models, designs and copyright.",
       "usefulInfo": "Legislation, classifications and gazettes.",
@@ -102,23 +96,6 @@
           "Domain name registration procedures.",
           "Defense against third-party applications.",
           "Monitoring of potential conflicts affecting the domain name."
-        ]
-      },
-      {
-        "title": "Technology transfer",
-        "items": [
-          "Comprehensive advice on technology transfer agreements.",
-          "Negotiation and drafting of the agreement.",
-          "Filing before the competent authorities."
-        ]
-      },
-      {
-        "title": "Litigation and out-of-court legal advice",
-        "items": [
-          "License, confidentiality, franchise and transfer agreements.",
-          "Assistance in mediation proceedings and subsequent court proceedings.",
-          "Handling of litigation related to industrial and intellectual property.",
-          "Guidance on infringements and unfair competition matters."
         ]
       }
     ]
