@@ -36,21 +36,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container intro">
-          <Reveal className="intro__head">
-            <p className="eyebrow">{page.introEyebrow}</p>
-            <h2 className="section__title">{page.introTitle}</h2>
-            <span className="rule" aria-hidden="true" />
-          </Reveal>
-          <Reveal className="prose prose--lead intro__body" delay={120}>
-            {page.introParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
       <section className="section section--tan">
         <div className="container">
           <Reveal>
