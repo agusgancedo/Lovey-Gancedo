@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import heroImage from '../assets/images/hero-estudio.jpg'
 import Reveal from '../components/Reveal.jsx'
 import ContactItems from '../components/ContactItems.jsx'
+import { TAGLINE_BY_LANGUAGE } from '../data/brand.js'
 import { sections, contactSectionPath } from '../data/sections.js'
 import { useLanguage } from '../i18n/context.js'
 import { cardNumber, staggerDelay } from '../utils/cards.js'
@@ -10,7 +11,7 @@ import { cardNumber, staggerDelay } from '../utils/cards.js'
 const sectionsExceptCompany = sections.filter((section) => section.id !== 'company')
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const page = t.home
 
   return (
@@ -25,7 +26,7 @@ export default function Home() {
         />
         <div className="hero__overlay" />
         <div className="container hero__content">
-          <p className="eyebrow eyebrow--light">IP Law Office · Since 1936</p>
+          <p className="eyebrow eyebrow--light">{TAGLINE_BY_LANGUAGE[lang]}</p>
           <h1 className="hero__title">Lovey &amp; Gancedo</h1>
           <span className="rule rule--light" aria-hidden="true" />
           <p className="hero__lead">{page.lead}</p>
