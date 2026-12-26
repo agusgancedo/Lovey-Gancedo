@@ -15,7 +15,6 @@ const FIELD_LABELS_BY_PATH = {
   common: 'Botones',
   'common.contact': 'Botón "Contacto"',
   footer: 'Pie de página',
-  'footer.tagline': 'Frase debajo del logo',
   'footer.sectionsTitle': 'Título "Secciones"',
   'footer.contactTitle': 'Título "Contacto"',
   'footer.languageTitle': 'Título "Idioma"',

@@ -14,7 +14,6 @@ export default function Footer() {
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <Logo />
-          <p className="site-footer__note">{t.footer.tagline}</p>
         </div>
 
         <nav aria-label={t.footer.navLabel}>
